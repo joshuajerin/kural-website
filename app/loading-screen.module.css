@@ -38,3 +38,7 @@
 @media (prefers-reduced-motion: reduce) {
   .leaving { animation-duration: 180ms; }
 }
+
+@media (scripting: none) {
+  .screen { display: none; }
+}

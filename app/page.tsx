@@ -1,6 +1,8 @@
 import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { HeroLoading } from "./hero-loading";
+import { HeroOrbit } from "./hero-orbit";
 import { SiteHeader } from "./site-header";
 import { ShowcaseMedia } from "./showcase-media";
 import { WaitlistForm } from "./waitlist-form";
@@ -19,30 +21,19 @@ export default function Home() {
 
   return (
     <main id="top">
-      <SiteHeader />
+      <HeroLoading>
+        <SiteHeader />
 
-      <section className={styles.hero} id="hero" aria-labelledby="hero-title">
-        <picture className={styles.heroMedia}>
-          <source
-            media="(prefers-reduced-motion: no-preference)"
-            srcSet="/media/poppy-v2-orbit.webp"
-            type="image/webp"
-          />
-          <Image
-            src="/media/poppy-v2-orbit-poster.webp"
-            alt="Poppy V2 with its face display, extended telescoping body, and gripper arm."
-            fill
-            loading="eager"
-            unoptimized
-          />
-        </picture>
-        <div className={styles.heroCopy}>
-          <h1 id="hero-title">Meet Poppy</h1>
-          <p className={styles.heroSummary}>personal robots for homes</p>
-          <Link className={styles.heroCta} href="#early-access">Pre-order Poppy</Link>
-          <p className={styles.heroNote}>Join early access · No charge today</p>
-        </div>
-      </section>
+        <section className={styles.hero} id="hero" aria-labelledby="hero-title">
+          <HeroOrbit className={styles.heroMedia} />
+          <div className={styles.heroCopy}>
+            <h1 id="hero-title">Meet Poppy</h1>
+            <p className={styles.heroSummary}>personal robots for homes</p>
+            <Link className={styles.heroCta} href="#early-access">Pre-order Poppy</Link>
+            <p className={styles.heroNote}>Join early access · No charge today</p>
+          </div>
+        </section>
+      </HeroLoading>
 
       <section className={styles.showcase} id="demonstrations" aria-labelledby="showcase-title">
         <div className={`${styles.sectionHeading} ${styles.showcaseHeading}`}>
