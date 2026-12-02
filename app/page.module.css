@@ -82,7 +82,27 @@
 .heroMedia {
   position: relative;
 }
-.heroMedia img { object-fit: contain; }
+.heroMedia img {
+  object-fit: contain;
+  scale: .8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroMedia img {
+    offset-path: ellipse(12px 6px at 50% 50%);
+    offset-rotate: 0deg;
+    animation: heroOrbit 5s linear infinite, heroSway 5s ease-in-out infinite;
+  }
+}
+
+@keyframes heroOrbit {
+  to { offset-distance: 100%; }
+}
+
+@keyframes heroSway {
+  25% { rotate: 1deg; }
+  75% { rotate: -1deg; }
+}
 
 .heroCopy {
   align-self: center;
