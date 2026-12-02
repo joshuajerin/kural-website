@@ -13,6 +13,7 @@ const agents = [
   { name: "Grok bot", logo: "/media/agents/grok.svg" },
   { name: "Dots", logo: "/media/agents/openai.svg" },
   { name: "Instinct", logo: "/media/agents/instinct.png" },
+  { name: "Devin Bots", logo: "/media/agents/devin.svg" },
 ];
 
 export default function Home() {
@@ -45,16 +46,15 @@ export default function Home() {
           <div className={styles.showcaseFade} aria-hidden="true" />
         </div>
         <div className={styles.agentSection} aria-labelledby="agents-title">
-          <p className={styles.eyebrow}>A flexible way to work</p>
-          <h2 id="agents-title">Control it with your<br />AI agents.</h2>
+          <h2 id="agents-title">Control it with your AI agents.</h2>
           <ul className={styles.agentList} aria-label="AI agents">
             {agents.map((agent) => (
               <li key={agent.name}>
                 <span className={styles.agentLogo} aria-hidden="true">
-                  <Image src={agent.logo} alt="" width={76} height={76} />
+                  <Image src={agent.logo} alt="" width={36} height={36} />
                 </span>
                 <span className={styles.agentName}>{agent.name}</span>
-                <Check className={styles.agentCheck} size={23} strokeWidth={2} aria-hidden="true" />
+                <Check className={styles.agentCheck} size={16} strokeWidth={2} aria-hidden="true" />
               </li>
             ))}
           </ul>
