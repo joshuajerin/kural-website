@@ -1,8 +1,6 @@
 import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { LiveHero } from "./live-hero";
-import { HeroLoading } from "./hero-loading";
 import { SiteHeader } from "./site-header";
 import { ShowcaseMedia } from "./showcase-media";
 import { ToolGallery } from "./tool-gallery";
@@ -22,18 +20,25 @@ export default function Home() {
 
   return (
     <main id="top">
-      <HeroLoading>
-        <SiteHeader />
+      <SiteHeader />
 
-        <LiveHero className={styles.hero} id="hero" headingId="hero-title">
-          <div className={styles.heroCopy} data-illuminated-copy>
-            <h1 id="hero-title" data-light-heading="Meet Poppy">Meet Poppy</h1>
-            <p className={styles.heroSummary}>personal robots for homes</p>
-            <Link className={styles.heroCta} href="#early-access">Pre-order Poppy</Link>
-            <p className={styles.heroNote}>Join early access · No charge today</p>
-          </div>
-        </LiveHero>
-      </HeroLoading>
+      <section className={styles.hero} id="hero" aria-labelledby="hero-title">
+        <div className={styles.heroMedia}>
+          <Image
+            src="/media/poppy-home-hero.webp"
+            alt="Render of Poppy with its round face, raised gripper arm, and mobile base in a living room."
+            fill
+            preload
+            sizes="(max-width: 820px) calc(100vw - 24px), (max-width: 1548px) 53vw, 793px"
+          />
+        </div>
+        <div className={styles.heroCopy}>
+          <h1 id="hero-title">Meet Poppy</h1>
+          <p className={styles.heroSummary}>personal robots for homes</p>
+          <Link className={styles.heroCta} href="#early-access">Pre-order Poppy</Link>
+          <p className={styles.heroNote}>Join early access · No charge today</p>
+        </div>
+      </section>
 
       <section className={styles.showcase} id="demonstrations" aria-labelledby="showcase-title">
         <div className={`${styles.sectionHeading} ${styles.showcaseHeading}`}>
