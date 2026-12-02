@@ -25,8 +25,8 @@ export default function Home() {
       <section className={styles.hero} id="hero" aria-labelledby="hero-title">
         <div className={styles.heroMedia}>
           <Image
-            src="/media/poppy-home-hero.webp"
-            alt="Render of Poppy with its round face, raised gripper arm, and mobile base in a living room."
+            src="/media/poppy-v2-hero.webp"
+            alt="Poppy V2 with its face display, extended telescoping body, and gripper arm."
             fill
             preload
             sizes="(max-width: 820px) calc(100vw - 24px), (max-width: 1548px) 53vw, 793px"
