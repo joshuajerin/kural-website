@@ -39,13 +39,13 @@ export function HeroOrbit({ className }: { className: string }) {
     <picture className={className}>
       <source
         media="(prefers-reduced-motion: no-preference)"
-        srcSet="/media/poppy-v2-orbit.webp"
+        srcSet="/media/poppy-v2-arm-down-orbit.webp"
         type="image/webp"
       />
       <Image
         ref={imageRef}
-        src="/media/poppy-v2-orbit-poster.webp"
-        alt="Poppy V2 with its face display, extended telescoping body, and gripper arm."
+        src="/media/poppy-v2-arm-down-poster.webp"
+        alt="Poppy V2 facing forward with its gripper arm lowered."
         fill
         loading="eager"
         unoptimized

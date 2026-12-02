@@ -90,6 +90,10 @@
 }
 .heroMedia img { object-fit: contain; }
 
+@media (scripting: enabled) {
+  :global([data-page-loader]:not([data-state="leaving"])) ~ .hero .heroMedia { visibility: hidden; }
+}
+
 .heroCopy {
   align-self: center;
   padding: 48px clamp(28px, 5vw, 80px);
