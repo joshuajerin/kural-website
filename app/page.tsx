@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "./site-header";
 import { ShowcaseMedia } from "./showcase-media";
-import { ToolGallery } from "./tool-gallery";
 import { WaitlistForm } from "./waitlist-form";
 import styles from "./page.module.css";
 
@@ -23,15 +22,20 @@ export default function Home() {
       <SiteHeader />
 
       <section className={styles.hero} id="hero" aria-labelledby="hero-title">
-        <div className={styles.heroMedia}>
+        <picture className={styles.heroMedia}>
+          <source
+            media="(prefers-reduced-motion: no-preference)"
+            srcSet="/media/poppy-v2-orbit.webp"
+            type="image/webp"
+          />
           <Image
-            src="/media/poppy-v2-hero.webp"
+            src="/media/poppy-v2-orbit-poster.webp"
             alt="Poppy V2 with its face display, extended telescoping body, and gripper arm."
             fill
-            preload
-            sizes="(max-width: 820px) calc(100vw - 24px), (max-width: 1548px) 53vw, 793px"
+            loading="eager"
+            unoptimized
           />
-        </div>
+        </picture>
         <div className={styles.heroCopy}>
           <h1 id="hero-title">Meet Poppy</h1>
           <p className={styles.heroSummary}>personal robots for homes</p>
@@ -66,15 +70,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.modules} id="modules" aria-labelledby="modules-title">
-        <div className={styles.sectionHeading}>
-          <p className={styles.eyebrow}>Wrist modules</p>
-          <h2 id="modules-title">Change the tool.<br />Keep the platform.</h2>
-          <p>Start with the platform. Change what happens at the wrist.</p>
-        </div>
-        <ToolGallery />
-      </section>
-
       <section className={styles.earlyAccess} id="early-access" aria-labelledby="preorder-title">
         <div className={styles.reservationPanel}>
           <div className={styles.reservationLayout}>
@@ -105,7 +100,6 @@ export default function Home() {
         <Link className={styles.footerWordmark} href="#top" aria-label="Poppy Robotics home">Poppy Robotics</Link>
         <nav aria-label="Footer navigation">
           <Link href="#demonstrations">Demonstrations</Link>
-          <Link href="#modules">Modules</Link>
           <Link href="https://github.com/joshuajerin/kural-skills">Skills</Link>
           <Link href="#early-access">Early access</Link>
         </nav>
